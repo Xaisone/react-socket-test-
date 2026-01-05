@@ -1,0 +1,279 @@
+.waiting-room {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  
+  .waiting-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    max-width: 600px;
+    width: 100%;
+  }
+  
+  /* ===== Header ===== */
+  .waiting-card .header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .status-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--warning);
+    color: var(--bg-primary);
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  
+  .waiting-card h1 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .room-id {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  
+  /* ===== Countdown Circle ===== */
+  .countdown-section {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+  }
+  
+  .countdown-circle {
+    position: relative;
+    width: 250px;
+    height: 250px;
+  }
+  
+  .countdown-svg {
+    transform: rotate(-90deg);
+  }
+  
+  .countdown-circle-bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 8;
+  }
+  
+  .countdown-circle-progress {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+  }
+  
+  .countdown-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  
+  .countdown-time {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary);
+  }
+  
+  .countdown-label {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+  }
+  
+  /* ===== Room Info ===== */
+  .room-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  
+  .info-box {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  
+  .info-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .info-label {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .info-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+  
+  .info-value.highlight {
+    color: var(--warning);
+  }
+  
+  /* ===== Players Section ===== */
+  .players-section {
+    margin: 2rem 0;
+  }
+  
+  .players-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .players-title {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  
+  .players-count {
+    color: var(--primary);
+    font-weight: bold;
+  }
+  
+  .players-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .player-avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.875rem;
+    transition: all 0.3s;
+  }
+  
+  .player-avatar:hover {
+    transform: scale(1.1);
+    border-color: var(--primary);
+  }
+  
+  .player-avatar.me {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    animation: highlight 2s infinite;
+  }
+  
+  @keyframes highlight {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+  }
+  
+  /* ===== Action Buttons ===== */
+  .action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  
+  .btn-leave {
+    flex: 1;
+    background: var(--danger);
+    color: white;
+  }
+  
+  .btn-leave:hover {
+    background: #dc2626;
+  }
+  
+  /* ===== Status Message ===== */
+  .status-message {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    animation: slideIn 0.3s;
+  }
+  
+  @keyframes slideIn {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  .status-message.success {
+    background: var(--success);
+    color: white;
+  }
+  
+  .status-message.error {
+    background: var(--danger);
+    color: white;
+  }
+  
+  .status-message.info {
+    background: var(--primary);
+    color: white;
+  }
+  
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .waiting-card {
+      padding: 1.5rem;
+    }
+    
+    .countdown-circle {
+      width: 200px;
+      height: 200px;
+    }
+    
+    .countdown-time {
+      font-size: 2.5rem;
+    }
+    
+    .room-info {
+      grid-template-columns: 1fr;
+    }
+    
+    .status-message {
+      left: 1rem;
+      right: 1rem;
+      top: 1rem;
+    }
+  }
